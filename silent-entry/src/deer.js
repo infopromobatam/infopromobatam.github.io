@@ -1,0 +1,19 @@
+// A dead sambar stag on its side, opened along the belly. What the animal comes back for in stage two.
+import * as T from '../vendor/three.module.js';
+import { patch } from './gfx.js';
+import { cap, sculpt } from './sculpt.js';
+export function deer() {
+  const F = 0x4a3524, D = 0x2c2018, B = 0x8a7558, g = new T.Group(), c = (a, b, ra, rb, col = F, o = {}) => cap(0, a, b, ra, rb, col, { k: .07, ...o });
+  const P = [c([-.58, .2, 0], [.42, .22, -.02], .235, .25), c([-.2, .19, .08], [.2, .2, .08], .22, .22, 0x5d4630), c([.45, .22, -.04], [.86, .16, -.2], .17, .1), c([.84, .15, -.2], [1.02, .11, -.24], .105, .085), c([1.02, .11, -.24], [1.28, .07, -.2], .085, .045, D, { k: .04 }), c([.98, .16, -.34], [.92, .2, -.5], .045, .015, F, { f: [1, .5, 1], k: .02 }),
+    /* legs, stiff and out to the side */ c([-.55, .17, .08], [-.68, .12, .46], .15, .07), c([-.68, .12, .46], [-.5, .07, .78], .06, .035, D), c([-.5, .07, .78], [-.6, .05, 1.06], .033, .03, D, { k: .02 }), c([-.5, .3, .1], [-.42, .26, .5], .14, .065), c([-.42, .26, .5], [-.22, .14, .74], .055, .034, D), c([-.22, .14, .74], [-.28, .06, 1.02], .032, .03, D, { k: .02 }),
+    c([.36, .14, .12], [.3, .1, .5], .1, .05), c([.3, .1, .5], [.44, .05, .82], .045, .03, D), c([.44, .05, .82], [.4, .04, .96], .032, .034, D, { k: .02 }), c([.42, .28, .1], [.56, .24, .48], .095, .05), c([.56, .24, .48], [.72, .1, .74], .045, .03, D), c([.72, .1, .74], [.7, .05, .9], .032, .034, D, { k: .02 }), c([-.78, .24, -.02], [-.9, .16, .06], .05, .03, B, { k: .03 }),
+    /* the wound */ c([-.16, .32, .27], [.16, .33, .27], .13, .125, 0, { cut: true, k: .03 }), c([-.02, .4, .12], [.06, .4, .12], .1, .1, 0, { cut: true, k: .03 })];
+  const inside = (x, y, z) => { const u = Math.max(-.16, Math.min(.16, x)); return Math.min(Math.hypot(x - u, y - .325, z - .27) - .13, Math.hypot(x - .02, y - .4, z - .12) - .115); };
+  const m = new T.Mesh(sculpt(P, .021, { warp: (x, y, z) => .004 * Math.sin(x * 60 + Math.sin(z * 40) * 2) * Math.sin(y * 55 + z * 30), paint: (q, x, y, z) => { const w = inside(x, y, z), n = Math.sin(x * 23 + z * 31) * .5 + Math.sin(x * 71 - y * 47) * .5; q.multiplyScalar(.9 + .16 * n); if (w < .16) q.lerp(new T.Color(0x3c0506), Math.min(1, (.16 - w) / .09)); if (w < .02) q.lerp(new T.Color(0x6e0c0c), .8); } }), patch(new T.MeshStandardMaterial({ vertexColors: true, roughness: .62 }))); m.castShadow = m.receiveShadow = true; g.add(m);
+  const bone = patch(new T.MeshStandardMaterial({ color: 0xc9b896, roughness: .5 })), wet = patch(new T.MeshStandardMaterial({ color: 0x7a0f12, roughness: .12 })), tube = (pts, r, mat, n = 14) => { const o = new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(pts.map(p => new T.Vector3(...p))), n, r, 7), mat); o.castShadow = true; g.add(o); };
+  for (let i = 0; i < 5; i++) { const x = -.13 + i * .068; tube([[x, .40, -.02], [x + .01, .47, .08], [x + .02, .455, .2], [x + .015, .38, .29 + (i % 2) * .02]], .0095, bone); }
+  tube([[-.06, .26, .28], [.03, .2, .4], [-.05, .09, .47], [.08, .05, .56], [.0, .03, .66], [.12, .03, .72]], .026, wet, 26); tube([[.08, .28, .27], [.15, .15, .4], [.11, .04, .5], [.22, .03, .58]], .022, wet, 20);
+  // Antlers: one beam up, one half under the head
+  for (const [s, t] of [[1, .0], [-1, .35]]) { const y = .2 - t * .3, z = -.32 - (s > 0 ? .02 : -.06); tube([[1.0, y, z], [.92, y + .16 * (1 - t), z - .16], [.96, y + .24 * (1 - t), z - .36], [1.1, y + .22 * (1 - t), z - .52]], .017, bone); tube([[.98, y + .03, z - .04], [1.12, y + .1 * (1 - t), z - .08], [1.22, y + .16 * (1 - t), z - .04]], .012, bone); tube([[.95, y + .22 * (1 - t), z - .32], [.84, y + .27 * (1 - t), z - .42], [.8, y + .26 * (1 - t), z - .52]], .011, bone); }
+  { const e = new T.Mesh(new T.SphereGeometry(.014, 10, 8), new T.MeshStandardMaterial({ color: 0x0b0a08, roughness: .05 })); e.position.set(1.06, .175, -.205); g.add(e); } g.scale.setScalar(1.12); return g;
+}

@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dead Signal 3: Red Earth</title>
+<meta name="claude:search" content="Story bible and concept art for Red Earth, a stealth horror game set in the Củ Chi tunnels in 1967, a prequel to Low Tide. It covers the plot, where the dinosaurs come from, five stages with key art, four characters, three dinosaurs, a cross-section map of the tunnels, the play rules, the endings and which parts are history. Dark red-earth look with full-width 3D pictures. Text in Indonesian.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,600;1,400&family=Saira+Stencil+One&display=swap">
+<style>
+:root{color-scheme:dark;--earth:#7b2915;--deep:#4a160b;--pit:#170806;--ink:#fdeee0;--soft:#efc9b3;--flare:#ffe08f}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--pit);color:var(--ink);font:16.5px/1.62 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Saira Stencil One","Arial Narrow",Impact,sans-serif;font-weight:400;line-height:1.06;margin:0;text-wrap:balance}
+h1{font-size:clamp(44px,8.4vw,92px)}
+h2{font-size:clamp(32px,4.6vw,52px)}
+h3{font-size:clamp(23px,2.5vw,30px)}
+p{margin:0 0 .9em;max-width:66ch}
+img{display:block;width:100%;height:auto}
+a{color:var(--flare)}
+a:focus-visible{outline:3px solid var(--flare);outline-offset:3px}
+.band{padding-block:clamp(36px,5vw,76px);padding-inline:max(5vw,16px)}
+.in{max-width:1240px;margin-inline:auto}
+.earth{background:var(--earth)}.deep{background:var(--deep)}
+.soft{color:var(--soft)}
+.hero{position:relative;background:var(--pit)}
+.hero img{height:min(74vh,56.25vw);min-height:360px;object-fit:cover;object-position:50% 78%}
+.hero div{position:relative;margin-top:-64px;padding:64px max(5vw,16px) clamp(20px,3vw,40px);background:linear-gradient(transparent,#170806 64px)}
+.hero p{font-size:clamp(17px,1.7vw,20px);max-width:58ch;margin:12px 0 0}
+nav{position:sticky;top:0;z-index:5;background:var(--pit);display:flex;gap:4px;overflow-x:auto;padding:0 max(5vw,12px);scrollbar-width:none}
+nav a{flex:none;color:var(--ink);text-decoration:none;padding:12px 12px;font-size:15px}
+nav a:hover{color:var(--flare)}
+.two{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:start}
+.years{display:grid;margin:0}
+.years div{display:grid;grid-template-columns:92px minmax(0,1fr);gap:16px;padding:14px 0;border-top:1px solid #ffffff2e}
+.years dt{font:400 26px/1.1 "Saira Stencil One",sans-serif;color:var(--flare)}
+.years dd{margin:0}
+.people{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,2vw,28px);margin-top:28px}
+.people h3{margin:14px 0 4px}.people p{font-size:15.5px}
+.others{display:grid;grid-template-columns:1fr 1fr;gap:clamp(14px,3vw,48px);margin-top:14px}
+.stage{background:var(--pit)}
+.stage .pic{max-width:1600px;margin-inline:auto}
+.stage .txt{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(20px,4vw,64px);padding-block:clamp(22px,3vw,40px) clamp(44px,6vw,88px)}
+.stage h3{font-size:clamp(28px,3.6vw,42px);margin-bottom:14px}
+.when{color:var(--flare);margin:0 0 6px;font-weight:600}
+.facts{margin:0;display:grid;gap:12px;align-content:start}
+.facts dt{color:var(--soft);font-size:14.5px}.facts dd{margin:0}
+.say{font-style:italic;color:var(--ink);border-top:1px solid #ffffff2e;padding-top:14px;margin-top:18px}
+.map{position:relative;max-width:1600px;margin-inline:auto}.map b{position:absolute;width:clamp(24px,2.6vw,40px);aspect-ratio:1;border-radius:50%;background:var(--flare);color:var(--pit);display:grid;place-items:center;font-size:clamp(14px,1.4vw,21px);transform:translate(-50%,-50%)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px clamp(18px,2.6vw,40px);margin-top:26px}.steps h3{margin-bottom:8px}.steps p{margin:0}
+.hunt{display:grid;grid-template-columns:minmax(96px,1.3fr) repeat(5,minmax(0,1fr));gap:8px 6px;margin-top:22px;max-width:820px;align-items:center;font-size:15px}
+.hunt i{height:26px;display:grid;grid-template-columns:repeat(3,1fr);gap:3px}
+.hunt i b{background:#ffffff1f}.hunt i b.on{background:var(--flare)}
+.hunt span{text-align:center}.hunt em{font-style:normal}
+.beast{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(18px,3vw,48px);align-items:center;margin-top:clamp(26px,4vw,52px)}
+.beast:nth-of-type(even){grid-template-columns:minmax(0,1fr) minmax(0,1.5fr)}.beast:nth-of-type(even) img{order:2}
+.beast h3{margin-bottom:4px}
+.rules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px clamp(20px,3.4vw,52px);margin-top:26px}
+.rules h3{margin-bottom:8px}.rules p{margin:0}
+.end h3{margin-bottom:10px}.end{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,4vw,64px);margin-top:26px}
+ul{padding-left:1.1em;margin:0}li{margin-bottom:.55em;max-width:66ch}
+small{font-size:14.5px;color:var(--soft);display:block;max-width:80ch}
+@media(max-width:860px){.two,.stage .txt,.beast,.beast:nth-of-type(even),.end,.others{grid-template-columns:minmax(0,1fr)}.beast:nth-of-type(even) img{order:0}.people{grid-template-columns:1fr 1fr}.rules,.steps{grid-template-columns:1fr 1fr}.hero img{height:min(62vh,100vw)}}
+@media(max-width:520px){.rules,.steps{grid-template-columns:minmax(0,1fr)}.hunt{font-size:13px;grid-template-columns:84px repeat(5,minmax(0,1fr))}.years div{grid-template-columns:76px minmax(0,1fr)}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <img src="art/key.jpg" width="1600" height="900" alt="Rạng merayap di terowongan setinggi 80 cm dengan lampu minyak di depannya. Di ujung lorong di belakangnya, dua mata dan deretan gigi menunggu.">
+  <div><h1>Dead Signal&nbsp;3: Red&nbsp;Earth</h1><p>Prekuel Low Tide. Củ Chi, malam 10 Januari 1967. Kakek Ray dipaksa ikut perang yang tidak ia pilih, lalu tentara Amerika meledakkan sebuah bukit yang ternyata tutup gua.</p></div>
+</header>
+
+<nav aria-label="Bagian"><a href="./">Mainkan Stage 1</a><a href="#cerita">Cerita</a><a href="#asal">Asal dinosaurus</a><a href="#tokoh">Tokoh</a><a href="#peta">Terowongan</a><a href="#stage">Lima stage</a><a href="#hewan">Dinosaurus</a><a href="#main">Cara main</a><a href="#ending">Ending</a><a href="#fakta">Fakta dan fiksi</a></nav>
+
+<section class="band earth" id="cerita"><div class="in two">
+  <div>
+    <h2>Ia yang pertama mendengar gua itu, dan ia berbohong</h2>
+    <p style="margin-top:20px">Lê Văn Rạng, 26 tahun, tukang gali sumur. Tahun 1965 Viet Cong membawanya karena ia hafal tanah merah Củ Chi. Pilihannya dua: ia menggali terowongan, atau istrinya yang dibawa.</p>
+    <p>Suatu malam cangkulnya menembus rongga kosong di bawah terowongan paling dalam. Udara hangat keluar dari lubang itu, dan jangkrik di permukaan berhenti berbunyi. Ada yang bernapas di bawah. Rạng menutupnya lagi dengan tangan, lalu melapor ke komandannya: cuma sumur kering.</p>
+    <p>Malam 10 Januari 1967 tentara Amerika menyisir hutan itu dan menemukan bukit batu yang selalu hangat. Mereka yakin itu markas musuh, lalu meledakkannya. Di baliknya ada gua. Menjelang tengah malam, hal yang selama ini Rạng rahasiakan berjalan keluar, ke tengah dua pasukan yang sedang saling tembak.</p>
+    <p>Rạng punya waktu sampai fajar untuk mengeluarkan istrinya, dan untuk menutup lubang itu sekali lagi.</p>
+  </div>
+  <dl class="years">
+    <div><dt>1965</dt><dd>Rạng dibawa paksa. Ia menemukan Hang Câm, Gua Bisu, dan menyembunyikannya.</dd></div>
+    <div><dt>1967</dt><dd>Satu malam di game ini. Orang sipil bersepatu bersih membawa pulang koper bernomor K-00.</dd></div>
+    <div><dt>1979</dt><dd>Rạng, Liên, dan anak mereka naik perahu, lalu tiba di kamp pengungsi Pulau Galang, sebelah Batam.</dd></div>
+    <div><dt>Low Tide</dt><dd>Cucunya, Ray, menyalin tissue ledger milik Kestrel. Halaman pertamanya bertanggal 11 Januari 1967.</dd></div>
+  </dl>
+</div></section>
+
+<section class="stage" id="asal">
+  <img class="pic" src="art/gua.jpg" width="1600" height="900" loading="lazy" alt="Bukit batu yang baru diledakkan menganga. Seekor dinosaurus besar keluar dari gua yang berpendar hijau, disorot senter tentara, sementara seorang pria berkemeja bersih memegang koper dan hanya menonton">
+  <div class="band"><div class="in">
+    <h2>Dinosaurusnya keluar dari gua yang diledakkan Amerika</h2>
+    <div class="steps">
+      <div><h3>Dunia yang terkunci</h3><p>Hang Câm tertutup batu sejak zaman dinosaurus. Di dalamnya ada sungai, air panas dari bumi, dan larva yang berpendar di langit-langit. Larva dimakan ikan, ikan dimakan pemburu kecil, dan pemburu kecil dimakan yang besar.</p></div>
+      <div><h3>Retakan pertama</h3><p>Rạng menembusnya dari bawah tanpa sengaja saat menggali. Lubangnya cuma selebar lengan. Ia mendengar napas, menutupnya, dan berbohong.</p></div>
+      <div><h3>Titik panas di peta</h3><p>Pesawat survei Kestrel memotret hutan dengan kamera panas. Satu bukit tetap hangat setiap malam. Voss tahu itu bukan manusia, tapi ia bilang ke tentara: dapur markas musuh.</p></div>
+      <div><h3>23.50, pintunya dibuka</h3><p>Zeni meledakkan bukit itu. Mulut gua terbuka ke hutan, dan lantai terowongan di bawahnya runtuh ke dalam gua yang sama. Yang besar naik ke atas, Rạng jatuh ke bawah.</p></div>
+    </div>
+    <p style="margin-top:26px"><strong>Kenapa mereka menyerang cahaya?</strong> Di dalam gua, satu-satunya yang bersinar adalah makanan. Malam itu hutan penuh senter, suar, dan api senapan.</p>
+  </div></div>
+</section>
+
+<section class="band deep" id="tokoh"><div class="in">
+  <h2>Empat orang, tidak ada yang bersih</h2>
+  <div class="people">
+    <div><img src="art/p1.jpg" width="800" height="1000" loading="lazy" alt="Potret Rạng, baju hitam dan syal kotak-kotak"><h3>Rạng</h3><p>Kamu. Wajahnya wajah Ray. Ia diberi senapan dan lima peluru, dan belum pernah menembak. Namanya berarti cahaya pertama sebelum matahari terbit.</p></div>
+    <div><img src="art/p2.jpg" width="800" height="1000" loading="lazy" alt="Liên dari belakang, bertopi caping"><h3>Liên</h3><p>Istrinya, hamil tujuh bulan. Rạng beberapa kali pulang diam-diam lewat terowongan yang ia gali ke sumur mereka. Di dinding sumur itulah Liên bersembunyi. Dari belakang dulu, wajahnya disimpan untuk Stage 5.</p></div>
+    <div><img src="art/p3.jpg" width="800" height="1000" loading="lazy" alt="Potret Chín Thép, topi rimba dan janggut tipis"><h3>Chín Thép</h3><p>Komandan yang memaksanya. Tiga anaknya mati oleh bom, dan ia berhenti bertanya siapa yang pantas ikut berkorban. Di Stage 4 ia melihat sendiri kebohongan Rạng.</p></div>
+    <div><img src="art/p4.jpg" width="800" height="1000" loading="lazy" alt="Potret Reyes, kaus hijau tentara dan dog tag"><h3>Daniel Reyes</h3><p>Tunnel rat Amerika, 21 tahun, wajib militer. Musuh di Stage 2, satu-satunya teman di Stage 3. Mereka tidak punya bahasa yang sama.</p></div>
+  </div>
+  <div class="others">
+    <p><strong>Út, 12 tahun.</strong> Pembawa pesan. Suaranya datang lewat pipa bambu ventilasi, jadi ia mengambil peran Maya: telinga kedua yang memberi tahu apa yang ada di atas. Ia selamat di semua ending.</p>
+    <p><strong>Voss.</strong> Sipil dari Kestrel Air Survey yang ikut helikopter Amerika. Ia tidak pernah menembak dan tidak pernah kotor. Dialah yang menunjuk bukit itu, dan alasan ada Game 1 dan Low Tide.</p>
+  </div>
+</div></section>
+
+<section class="stage" id="peta">
+  <div class="map"><img class="pic" src="art/map.jpg" width="1920" height="1080" loading="lazy" alt="Penampang tanah: kampung dan sumur di kiri, tiga lapis terowongan bercabang di tengah, bukit berisi peledak di kanan atas, dan gua hijau berisi dinosaurus tepat di bawahnya">
+    <b style="left:23%;top:9%">1</b><b style="left:52.8%;top:46.5%">2</b><b style="left:90.5%;top:71%">3</b><b style="left:70.5%;top:9%">4</b><b style="left:14.6%;top:45%">5</b></div>
+  <div class="band earth"><div class="in">
+  <h2>Satu lubang, tiga lapis, 22 persimpangan</h2>
+  <p style="margin-top:14px">Angka di gambar adalah nomor stage. Cerita turun dari kampung ke dasar gua, naik ke hutan, lalu berakhir di sumur tempat ia mulai. Tumpukan peti di bukit kanan adalah peledaknya, dan gua itu tepat di bawahnya.</p>
+  <div class="rules">
+    <div><h3>Banyak cabang</h3><p>Rancangan ini punya 22 persimpangan dan 10 jalan buntu. Selalu ada lebih dari satu jalan ke tujuan, dan pengejarmu juga bisa memutar.</p></div>
+    <div><h3>Setinggi 80 cm</h3><p>Rạng tidak pernah bisa berdiri di sini. Lorong besar dilewati merunduk, lorong kecil merangkak, dan yang tersempit tiarap dengan bahu menyentuh dua dinding.</p></div>
+    <div><h3>Tidak bisa berbalik</h3><p>Di lorong tersempit kamu hanya bisa maju atau mundur. Salah masuk jalan buntu berarti merayap mundur, dengan suara di belakangmu makin dekat.</p></div>
+    <div><h3>Tersesat itu mungkin</h3><p>Tidak ada peta di layar. Penunjuk jalanmu goresan yang dulu Rạng buat di dinding. Kamu bisa menambah goresan sendiri.</p></div>
+    <div><h3>Jalan yang berubah</h3><p>Ledakan di atas meruntuhkan sebagian lorong. Cabang yang tertutup berbeda setiap kali kamu mengulang.</p></div>
+    <div><h3>Dekat di kamera</h3><p>Kamera menempel di belakang bahu dan dinding memenuhi sisi layar. Yang terdengar hanya napas, detak jantung, dan tanah yang jatuh.</p></div>
+  </div>
+  <h3 style="margin-top:36px">Siapa yang memburu Rạng</h3>
+  <div class="hunt" id="hunt"></div>
+</div></div></section>
+
+<section class="stage" id="stage">
+  <div class="band" style="padding-bottom:24px"><div class="in"><h2>Lima stage, satu malam</h2><p style="margin-top:14px">Dinosaurus baru muncul di pertengahan, tepat tengah malam. Dua stage pertama hanya menyiapkan rasa takutnya: jangkrik yang tiba-tiba diam.</p></div></div>
+
+  <article><img class="pic" src="art/v0.jpg" width="1600" height="900" loading="lazy" alt="Kampung Xóm Giếng pada sore hari: rumah beratap daun, sumur batu, altar di halaman, jemuran, ayam, tumpukan jerami, dan Liên menggaruk padi yang dijemur">
+  <div class="band" style="padding-block:22px 40px"><div class="in"><p style="margin:0"><strong>Kampung sebelum sapuan.</strong> Rumah daun dengan dinding anyaman, tempayan air hujan, altar langit di depan rumah, padi yang dijemur, dan sumur gali buatan Rạng sendiri. Pemain melihat ini dulu selama beberapa menit, supaya terasa apa yang hilang.</p></div></div>
+  <img class="pic" src="art/s1.jpg" width="1600" height="900" loading="lazy" alt="Halaman yang sama saat senja: satu rumah terbakar, helikopter di atas, tentara berjaga, satu keluarga dipaksa jongkok, dan Rạng mengintip dari bawah tutup lubang">
+  <div class="band" style="padding-block:0"><div class="in txt"><div><p class="when">17.40, kampung Xóm Giếng</p><h3>Stage 1: The Well</h3>
+    <p>Chín Thép menyuruh Rạng mengantar peta terowongan. Di jalan ia melihat asap dari kampungnya sendiri. Ia membelok, merayap dari lubang ke lubang di antara patroli, ke arah sumur tempat Liên bersembunyi.</p>
+    <p>Ia sampai sepuluh langkah dari sumur. Lampu sorot helikopter jatuh persis di halaman rumahnya.</p>
+    <p class="say">Chín Thép: “The map first. Then your wife.”</p></div>
+    <dl class="facts"><div><dt>Yang memburu</dt><dd>Satu regu Amerika di permukaan</dd></div><div><dt>Cara bertahan</dt><dd>Tutup lubang, rumput, asap, dan bayangan lampu sorot</dd></div><div><dt>Klimaks</dt><dd>Sepatu bot berhenti di atas tutup lubangmu. Tahan napas sampai ia pergi.</dd></div></dl></div></div></article>
+
+  <article><img class="pic" src="art/s2.jpg" width="1600" height="900" loading="lazy" alt="Dari mulut lorong sempit terlihat persimpangan. Rạng duduk meringkuk menutup mulut, sementara senter tunnel rat menyapu dari lorong lain">
+  <div class="band" style="padding-block:0"><div class="in txt"><div><p class="when">20.30, terowongan lapis 1 dan 2</p><h3>Stage 2: Tunnel Rat</h3>
+    <p>Satu orang turun mengejarnya, hanya dengan senter dan pistol. Lorongnya setinggi 80 cm dan bercabang di mana-mana. Kamu tahu ada yang masuk, tapi tidak tahu ia akan muncul dari cabang yang mana. Asap dipompa dari atas dan memaksa Rạng terus turun.</p>
+    <p>Pukul 23.50 zeni Amerika meledakkan bukit di atas gua, padahal Reyes masih di dalam. Lantai runtuh, dan keduanya jatuh bersama.</p>
+    <p class="say">Reyes: “Fire in the hole? No, no, I’m still down here!”</p></div>
+    <dl class="facts"><div><dt>Yang memburu</dt><dd>Reyes seorang diri. Ia belajar dari jejak dan suara.</dd></div><div><dt>Cara bertahan</dt><dd>Matikan lampu, pilih cabang yang benar, bersembunyi di ceruk, gali jalan pintas</dd></div><div><dt>Klimaks</dt><dd>Lari merunduk dari ledakan berantai sebelum lorong tertutup</dd></div></dl></div></div></article>
+
+  <article><img class="pic" src="art/s3.jpg" width="1600" height="900" loading="lazy" alt="Gua besar. Seekor dinosaurus kurus mengintai dari batu di atas dua orang kecil yang memegang lampu dan senter">
+  <div class="band" style="padding-block:0"><div class="in txt"><div><p class="when">00.00, Hang Câm</p><h3>Stage 3: The Mute Cave</h3>
+    <p>Tengah malam. Senter Reyes sekarat, minyak lampu Rạng tinggal setengah. Tulang raksasa menonjol dari lantai gua. Reyes menodongkan pistol, sampai sesuatu merayap di batu di atas mereka.</p>
+    <p>Di gua ini cahaya selalu berarti makanan. Lampu yang menunjukkan jalan juga yang memanggilnya. Dua musuh sekarang berbagi satu nyala api.</p>
+    <p class="say">Rạng menutup mulut Reyes, menunjuk telinganya, lalu menunjuk ke atas.</p></div>
+    <dl class="facts"><div><dt>Yang memburu</dt><dd>Satu pemburu gua, sebesar manusia merangkak</dd></div><div><dt>Cara bertahan</dt><dd>Jalan dalam gelap. Taruh lampu sebagai umpan, lalu memutar.</dd></div><div><dt>Klimaks</dt><dd>Merangkak keluar lewat celah 80 cm dengan hewan itu tepat di belakang kaki. Di mulut celah ada jejak kaki lain, sepanjang satu meter, menuju ke atas.</dd></div></dl></div></div></article>
+
+  <article><img class="pic" src="art/s4.jpg" width="1600" height="900" loading="lazy" alt="Hutan gundul diterangi suar parasut. Dinosaurus besar meraung di antara tentara Amerika dan Viet Cong yang menembakinya">
+  <div class="band" style="padding-block:0"><div class="in txt"><div><p class="when">02.10, hutan Hố Bò</p><h3>Stage 4: Crossfire</h3>
+    <p>Pemilik jejak itu sudah keluar lewat mulut gua yang diledakkan. Amerika menembak dari satu sisi, Viet Cong dari sisi lain, dan makhluk itu menyerang siapa pun yang paling terang dan paling berisik. Suar parasut turun pelan dan menggeser semua bayangan tempatmu berlindung.</p>
+    <p>Satu suar jatuh tepat di atas Rạng. Untuk pertama kali semua pihak melihatnya. Chín Thép menyalakan lampu, berdiri, dan berjalan menjauh supaya hewan itu mengikutinya.</p>
+    <p class="say">Chín Thép: “You told me it was only a dry hole.”</p></div>
+    <dl class="facts"><div><dt>Yang memburu</dt><dd>Siamraptor, plus dua pasukan yang menembak apa saja yang bergerak</dd></div><div><dt>Cara bertahan</dt><dd>Bergerak saat suar padam. Biarkan tembakan mereka menjadi umpan.</dd></div><div><dt>Klimaks</dt><dd>Menyeberangi garis tembak sambil memapah Reyes yang terluka. Meninggalkannya lebih mudah.</dd></div></dl></div></div></article>
+
+  <article><img class="pic" src="art/s5.jpg" width="1600" height="900" loading="lazy" alt="Dilihat dari mulut sumur: Rạng memanjat tali, rahang panjang terbuka dari air tepat di bawahnya">
+  <div class="band" style="padding-block:0"><div class="in txt"><div><p class="when">04.50, sumur Rạng</p><h3>Stage 5: First Light</h3>
+    <p>Serangan udara datang saat fajar. Amerika memompa air sungai ke terowongan, dan air naik ke ruang tempat Liên bersembunyi. Rạng turun ke sumur yang ia gali sendiri.</p>
+    <p>Ada yang ikut naik bersama banjir. Liên harus ditarik ke atas dulu. Setelah itu giliran Rạng, dengan satu tali, dinding licin, dan lima peluru yang belum pernah ia pakai.</p>
+    <p class="say">Satu tembakan sepanjang game. Sasarannya peledak yang belum menyala di dasar sumur.</p></div>
+    <dl class="facts"><div><dt>Yang memburu</dt><dd>Ichthyovenator, di air yang terus naik</dd></div><div><dt>Cara bertahan</dt><dd>Jangan sentuh air saat ia di bawah. Lempar barang untuk mengalihkannya.</dd></div><div><dt>Klimaks</dt><dd>Memanjat sumur dengan rahang di bawah kaki, lalu menutup Hang Câm untuk kedua kalinya</dd></div></dl></div></div></article>
+</section>
+
+<section class="band deep" id="hewan"><div class="in">
+  <h2>Tiga dinosaurus, tiga cara mati</h2>
+  <p style="margin-top:14px">Semuanya bersisik seperti kadal, tanpa bulu, dan tidak ada yang mengulang aturan hewan di Game 1. Dua di antaranya memang fosil Asia Tenggara.</p>
+  <div class="beast"><img src="art/b1.jpg" width="1280" height="720" loading="lazy" alt="Pemburu gua di samping Rạng, tingginya sepinggang"><div><h3>Pemburu gua</h3><p class="soft">Stage 3. Panjang sekitar 2,5 m</p><p>Spesies rekaan, dibuat dari Masiakasaurus: gigi depannya mencuat ke luar mulut. Cukup rendah untuk masuk ke terowongan.</p><p><strong>Mendatangi cahaya,</strong> karena di gua yang bersinar cuma mangsanya. Lampu adalah umpan terbaik sekaligus kesalahan terburuk.</p></div></div>
+  <div class="beast"><img src="art/b2.jpg" width="1280" height="720" loading="lazy" alt="Siamraptor, kepalanya jauh di atas Rạng"><div><h3>Siamraptor</h3><p class="soft">Stage 4. Panjang sekitar 8 m</p><p>Pemangsa bergigi mirip hiu dari Thailand. Tengkorak panjang, jambul rendah di moncong, warna karat dan arang.</p><p><strong>Menyerang yang paling terang dan paling berisik.</strong> Selama orang lain menembak, kamu tidak menarik baginya.</p></div></div>
+  <div class="beast"><img src="art/b3.jpg" width="1280" height="720" loading="lazy" alt="Ichthyovenator dengan layar punggung terbelah dua"><div><h3>Ichthyovenator</h3><p class="soft">Stage 5. Panjang sekitar 9 m</p><p>Pemburu sungai dari Laos. Layar di punggungnya terbelah dua di atas pinggul.</p><p><strong>Merasakan sentuhan di air.</strong> Pemain Low Tide akan mengenali aturan ini, karena ia masih kerabat Subject 4.</p></div></div>
+</div></section>
+
+<section class="band earth" id="main"><div class="in">
+  <h2>Stealth dengan alat seorang penggali sumur</h2>
+  <div class="rules">
+    <div><h3>Lampu minyak</h3><p>Nyala, ditutup tangan, atau mati. Tanpa lampu kamu buta, dengan lampu kamu kelihatan. Bisa ditaruh sebagai umpan.</p></div>
+    <div><h3>Telinga ke tanah</h3><p>Tempelkan telinga ke dinding untuk membaca langkah di balik tanah: berapa kaki, seberapa berat, ke arah mana.</p></div>
+    <div><h3>Jangkrik</h3><p>Tidak ada radar. Kalau jangkrik berhenti, hewannya dekat. Kalau jangkrik mulai lagi, kamu boleh bernapas.</p></div>
+    <div><h3>Cangkul</h3><p>Dinding tipis bisa ditembus menjadi jalan pintas, dan goresan di dinding menandai jalan pulang. Pelan itu senyap, cepat itu berisik.</p></div>
+    <div><h3>Napas</h3><p>Detak jantung tetap ada seperti di dua game lain. Ditambah napas, untuk asap, air, dan saat musuh berdiri di atasmu.</p></div>
+    <div><h3>Lima peluru</h3><p>Rạng tidak membunuh manusia. Senapannya hanya dipakai sekali, di menit terakhir.</p></div>
+  </div>
+</div></section>
+
+<section class="stage" id="ending">
+  <img class="pic" src="art/s6.jpg" width="1600" height="900" loading="lazy" alt="Siluet perahu penuh pengungsi saat matahari terbit, pulau berbukit di belakangnya">
+  <div class="band"><div class="in"><h2>Galang, 1979</h2>
+    <p style="margin-top:16px">Rạng menutup gua itu dan keluar dari sumurnya saat matahari terbit. Amerika menulis laporan ledakan susulan. Viet Cong menulis pengeboman. Tidak ada yang menulis soal hewan. Dua belas tahun kemudian ia berdiri di haluan perahu, menuju pulau di sebelah Batam.</p>
+    <div class="end">
+      <div><h3>Reyes selamat</h3><p>Kalau kamu memapahnya keluar di Stage 4, seorang relawan Amerika yang pincang menunggu di dermaga Galang dengan daftar nama. Ia membaca satu nama, lalu berhenti membaca.</p></div>
+      <div><h3>Reyes tertinggal</h3><p>Kalau tidak, dog tag miliknya tergantung di tiang perahu. Rạng membawanya selama dua belas tahun.</p></div>
+    </div>
+    <p style="margin-top:22px">Di kedua ending, cucu Rạng diberi nama Ray, dari Rạng dan dari Reyes.</p>
+    <h3 style="margin-top:34px">Setelah kredit: Ray membuka halaman pertama ledger</h3>
+    <p class="say" style="max-width:66ch">“K-00. Hố Bò, 11 January 1967. Tissue, one adult. Witness: tunnel labourer, name given as Rang.”<br>Ray: “Maya. That’s my grandfather.”</p>
+  </div></div>
+</section>
+
+<section class="band deep" id="fakta"><div class="in">
+  <h2>Mana yang sejarah, mana yang karangan</h2>
+  <div class="end">
+    <div><h3>Nyata</h3><ul>
+      <li>Ini Perang Vietnam, bukan Perang Dunia II. Kalau latarnya 1967, jaraknya sekitar 60 tahun dari masa Ray.</li>
+      <li>Operasi Cedar Falls berjalan 8 sampai 26 Januari 1967 di Iron Triangle, wilayah tetangga Củ Chi. Kampung dihancurkan dan penduduknya dipindahkan paksa.</li>
+      <li>Front Pembebasan Nasional memberlakukan wajib militer di desa sekitar 1964 sampai 1965.</li>
+      <li>Terowongan Củ Chi punya beberapa lapis, yang terdalam sekitar 8 sampai 10 m, dengan lorong sekitar 80 cm.</li>
+      <li>Kamp Pulau Galang menampung pengungsi Indochina, umumnya dicatat 1979 sampai 1996.</li>
+      <li>Bulan baru jatuh dini hari 11 Januari 1967, jadi malam itu memang tanpa cahaya bulan.</li>
+      <li>Gua yang terkunci tapi hidup itu ada. Gua Movile di Rumania terpisah dari dunia luar sekitar 5,5 juta tahun, dan rantai makanannya jalan tanpa matahari. Isinya hanya hewan kecil.</li>
+      <li>Gua terbesar di dunia ada di Vietnam: Sơn Đoòng, dengan hutan dan cuaca sendiri. Penemunya warga lokal, Hồ Khanh, yang tahun 1990 merasakan angin dan mendengar sungai dari mulut gua.</li>
+      <li>Pesawat Mohawk Amerika memang membawa kamera panas bernama Red Haze untuk mencari tanda musuh pada malam hari.</li></ul></div>
+    <div><h3>Karangan</h3><ul>
+      <li>Rạng, Liên, Chín Thép, Reyes, Út, Voss, dan kampung Xóm Giếng.</li>
+      <li>Hang Câm dan bukit batunya. Tanah asli Củ Chi berupa lempung, jadi gua sebesar ini rekaan untuk cerita.</li>
+      <li>Kestrel, K-00, dan semua dinosaurus yang masih hidup.</li>
+      <li>Penyisiran sampai ke hutan Hố Bò pada malam itu.</li></ul>
+      <p style="margin-top:16px">Banyak keluarga masih menanggung perang ini. Karena itu kedua pasukan ditulis sebagai orang yang takut, dan warga desa sebagai pihak yang paling dirugikan.</p></div>
+  </div>
+  <p style="margin-top:26px"><small>Sumber: <a href="https://en.wikipedia.org/wiki/C%E1%BB%A7_Chi_tunnels">Củ Chi tunnels</a>, <a href="https://historynet.com/tunnel-rats-vietnam/">HistoryNet tentang tunnel rat</a>, <a href="https://www.vietnamwar50th.com/1966-1967_taking_the_offensive/Operation-CEDAR-FALLS">Operation Cedar Falls</a>, <a href="https://msuweb.montclair.edu/~furrg/Vietnam/hunt/hunt4.html">David Hunt tentang wajib militer desa</a>, <a href="https://en.wikipedia.org/wiki/Galang_Refugee_Camp">Galang Refugee Camp</a>, <a href="https://en.wikipedia.org/wiki/Siamraptor">Siamraptor</a>, <a href="https://en.wikipedia.org/wiki/Ichthyovenator">Ichthyovenator</a>, <a href="https://en.wikipedia.org/wiki/Masiakasaurus">Masiakasaurus</a>, <a href="https://en.wikipedia.org/wiki/Movile_Cave">Movile Cave</a>, <a href="https://www.nationalgeographic.com/magazine/article/vietnam-cave">National Geographic tentang Sơn Đoòng</a>, <a href="https://en.wikipedia.org/wiki/Grumman_OV-1_Mohawk">OV-1 Mohawk</a>. Fase bulan dihitung sendiri.</small></p>
+  <p><small>Semua gambar dirender dari model 3D yang sama dengan yang akan dipakai di game. Cahaya dan asapnya lebih halus daripada yang bisa dihitung browser secara langsung, jadi anggap ini target.</small></p>
+</div></section>
+
+<script>
+{
+  const rows = [['Amerika', [3, 1, 0, 3, 1]], ['Viet Cong', [1, 1, 0, 2, 0]], ['Dinosaurus', [0, 0, 3, 3, 3]]];
+  document.getElementById('hunt').innerHTML = '<em></em>' + [1, 2, 3, 4, 5].map(n => `<span>Stage ${n}</span>`).join('') + rows.map(([n, v]) => `<em>${n}</em>` + v.map(k => `<i role="img" aria-label="${n}: ${['tidak ada', 'rendah', 'sedang', 'tinggi'][k]}">${[1, 2, 3].map(q => `<b class="${q <= k ? 'on' : ''}"></b>`).join('')}</i>`).join('')).join('');
+}
+</script>
+</body>
+</html>

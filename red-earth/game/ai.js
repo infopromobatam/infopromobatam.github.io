@@ -1,0 +1,108 @@
+// Minds of the squad. Nobody here reads Rạng's true position: eyes and ears feed evidence into a probability map, and the map is what gets hunted.
+import { W, D, sight, route, move, free, nearestFree, walkable } from './nav.js';
+import { BEATS, lightAt, hidden, inside, smokeAt, sky } from './map.js';
+import { clamp, damp, smooth, turn, wrap, dist, bearing } from '../src/util.js';
+
+// One difficulty. Seconds, metres per second and health.
+export const RULES = { chase: 4.2, lose: 2.6, hunt: 15, grab: 30, stun: 3.5 };
+const C = 2, NX = W / C, NZ = D / C;
+export class Belief {
+  constructor() { this.p = new Float32Array(NX * NZ); this.q = new Float32Array(NX * NZ); this.age = 99; this.last = null; }
+  ready(who) { this.open = []; for (let z = 0; z < NZ; z++) for (let x = 0; x < NX; x++) this.open.push(this.centre(z * NX + x, who) ? 1 : 0); }
+  centre(i, who = this.who) { const c = { x: (i % NX + .5) * C, z: ((i / NX | 0) + .5) * C }; if (free(c, who)) return c; for (const [a, b] of [[.6, 0], [-.6, 0], [0, .6], [0, -.6]]) { const q = { x: c.x + a, z: c.z + b }; if (free(q, who)) return q; } return null; }
+  seen(p) { this.p.fill(0); this.p[this.cell(p)] = 1; this.age = 0; this.last = { x: p.x, z: p.z }; }
+  heard(p, trust = .6) { for (let i = 0; i < this.p.length; i++) this.p[i] *= 1 - trust; const s = 1.6; for (let dz = -2; dz <= 2; dz++) for (let dx = -2; dx <= 2; dx++) { const x = (p.x / C | 0) + dx, z = (p.z / C | 0) + dz; if (x < 0 || z < 0 || x >= NX || z >= NZ || !this.open[z * NX + x]) continue; this.p[z * NX + x] += trust * Math.exp(-(dx * dx + dz * dz) / s) / 5; } this.last = { x: p.x, z: p.z }; this.norm(); }
+  cell(p) { return clamp(p.z / C | 0, 0, NZ - 1) * NX + clamp(p.x / C | 0, 0, NX - 1); }
+  norm() { let s = 0; for (const v of this.p) s += v; if (s > 1e-6) for (let i = 0; i < this.p.length; i++) this.p[i] /= s; return s; }
+  // The quarry may have moved: let the mass leak to neighbouring cells that are actually connected.
+  spread(dt, rate) { this.age += dt; const { p, q, open } = this, k = clamp(rate * dt, 0, .22); for (let z = 0; z < NZ; z++) for (let x = 0; x < NX; x++) { const i = z * NX + x; if (!open[i]) { q[i] = 0; continue; } let s = 0, n = 0; for (const [a, b] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const u = x + a, v = z + b; if (u < 0 || v < 0 || u >= NX || v >= NZ || !open[v * NX + u] || this.wall(i, v * NX + u)) continue; s += p[v * NX + u]; n++; } q[i] = p[i] * (1 - k * n) + s * k; } this.p = q; this.q = p; }
+  wall(a, b) { const key = a < b ? a * 2 + (b - a > 1) : b * 2 + (a - b > 1); this.w ??= new Map(); let v = this.w.get(key); if (v === undefined) { const A = this.centre(a), B = this.centre(b); v = !A || !B || !walkable(A, B, this.who); this.w.set(key, v); } return v; }
+  // Looking at a place and finding it empty is evidence as well.
+  clear(eye, yaw, reach, half) { for (let i = 0; i < this.p.length; i++) { if (this.p[i] < 1e-4) continue; const c = { x: (i % NX + .5) * C, z: ((i / NX | 0) + .5) * C }, d = dist(eye, c); if (d > reach || d > 1.6 && Math.abs(wrap(bearing(eye, c) - yaw)) > half) continue; if (sight(eye, 1.6, c, 1)) this.p[i] *= hidden(c) && d > 2 ? .75 : .12; } this.norm(); }
+  best(from, taken = []) { let b = null, s = 0; for (let i = 0; i < this.p.length; i++) { if (this.p[i] < 1e-4) continue; const c = { x: (i % NX + .5) * C, z: ((i / NX | 0) + .5) * C }; let v = this.p[i] / (1 + dist(from, c) * .07); for (const t of taken) v *= smooth(1, 8, dist(t, c)) + .08; if (v > s) { s = v; b = c; } } return b; }
+}
+
+// How visible is Ray from here, 0..1 per second scale. Light, distance, cone, posture and motion all matter.
+export function exposure(g) { const p = g.ray; if (p.locker) return p.closed ? 0 : .5; return clamp(lightAt(p) * 1.15 + [0, .12, .55][p.lamp || 0] + (p.lit || 0) + .05, 0, 1.4) * (p.crouch ? .62 : 1) * (.72 + clamp(p.speed / 5) * .5) * (hidden(p) && p.crouch ? .06 : 1); }
+const p2 = g => { const p = g.ray; return p.lamp === 2 && !p.ghost && !p.locker && sky.day < .3; };
+// His torch is right on Ray and nothing hides him: a lit face is noticed twice as fast.
+export const TORCH = 2;
+function beam(u, g) { const p = g.ray; return sky.day < .22 && sky.war && !u.down && dist(u, p) < 12 && !(hidden(p) && p.crouch) && Math.abs(wrap(bearing(u, p) - u.yaw - (u.look || 0) * 0.9)) < .4 && sight(u, 1.25, p, p.crouch ? .8 : 1.3); }
+function eye(m, g, half, range) {
+  const p = g.ray, d = dist(m, p); if (p.locker) return p.closed || d > 3.4 || !sight(m, m.h, p, .2) ? 0 : g.seen * smooth(3.4, .8, d) * (Math.abs(wrap(bearing(m, p) - m.yaw)) < 1.3 || d < 1 ? 1 : .15);
+  range *= 1 - .75 * Math.max(smokeAt(p), smokeAt({ x: (m.x + p.x) / 2, z: (m.z + p.z) / 2 })); if (d > range) return 0; const a = Math.abs(wrap(bearing(m, p) - m.yaw - (m.look || 0))); if (a > half * 1.35 && d > 1.1) return 0; const h = p.crouch ? .95 : 1.6; if (!sight(m, m.h, p, h) && !sight(m, m.h, p, h * .55)) return 0;
+  const near = smooth(range, 1.5, d); return g.seen * near * (a < half ? 1 : .35) + (d < (hidden(p) && p.crouch ? .85 : 1.7) && a < 1.9 ? 1.2 : 0);
+}
+function walk(m, goal, speed, dt, who, g) {
+  // No headway for 2 s: slip past the colleague in the doorway. Still none after that: the spot cannot be reached, so count it as reached.
+  if (who === 'guard') { m.slip = Math.max(0, (m.slip || 0) - dt); if (m.quit) { if (dist(m.quit, goal) < .9) { m.speed = damp(m.speed, 0, 12, dt); return true; } m.quit = null; } const a = m.anchor; if (!a || dist(a, m) > .35 || m.speed < .5) { if (a && dist(a, m) > .35) m.tries = 0; m.anchor = { x: m.x, z: m.z, t: 0 }; } else if ((a.t += dt) > 2) { a.t = 0; m.way = null; m.slip = 1.5; if ((m.tries = (m.tries || 0) + 1) > 1) { m.tries = 0; m.quit = { x: goal.x, z: goal.z }; } } }
+  m.repath = (m.repath || 0) - dt; if (!m.way || !m.goal || dist(m.goal, goal) > .9 || m.repath <= 0 || m.ver !== g.navVer) { m.goal = { x: goal.x, z: goal.z }; m.way = route(m, goal, who); m.repath = .9 + m.id * .07; m.ver = g.navVer; }
+  while (m.way.length && dist(m, m.way[0]) < Math.max(.22, speed * dt * 1.2)) m.way.shift(); let t = m.way[0]; m.crowd = Math.max(0, (m.crowd || 0) - dt); if (t && m.way.length === 1 && m.crowd > 0 && dist(m, t) < 1) t = null; /* a colleague already stands there: close enough */ if (!t) { m.speed = damp(m.speed, 0, 12, dt); return true; }
+  const want = bearing(m, t), off = Math.abs(wrap(want - m.yaw)); m.yaw = turn(m.yaw, want, 5.5 * dt); m.speed = damp(m.speed, speed * clamp(1.25 - off * .75, .12, 1), 7, dt);
+  const dir = off < .7 ? want : m.yaw, ox = m.x, oz = m.z; move(m, Math.sin(dir) * m.speed * dt, Math.cos(dir) * m.speed * dt, m.r, who);
+  m.stuck = Math.hypot(m.x - ox, m.z - oz) < m.speed * dt * .25 ? (m.stuck || 0) + dt : 0; if (m.stuck > .7) { m.way = null; m.stuck = 0; const n = nearestFree(m, who); if (n) { m.x += (n.x - m.x) * .5; m.z += (n.z - m.z) * .5; } }
+  return false;
+}
+const face = (m, yaw, dt, rate = 4) => { m.yaw = turn(m.yaw, yaw, rate * dt); m.speed = damp(m.speed, 0, 12, dt); };
+
+export const POSTS = BEATS;
+const IDLE = ['wipe', 'neck', 'radio', 'smoke', 'smoke', 'wipe'];
+// Each man is a little different: how long he can sprint, how often he fidgets, and which habits he has.
+const MAN = id => { const r = k => (Math.sin(id * 12.9898 + k * 78.233) * 43758.5453 % 1 + 1) % 1; return { stam: 3 + r(1) * 7, fid: .35 + r(2) * .6, habit: [IDLE[r(3) * 6 | 0], IDLE[r(4) * 6 | 0], IDLE[r(5) * 3 | 0]] }; };
+
+export class Squad {
+  constructor(models) { this.belief = new Belief(); this.belief.who = 'guard'; this.belief.ready('guard'); this.units = POSTS.map((p, i) => ({ ...p, ...MAN(i), id: i, voice: i % 3, m: models[i], h: 1.62, r: .28 })); this.reset(); }
+  reset() { this.wary = 0; this.alarm = 0; this.check = 26; this.mark = null; this.status = null; this.chat = 12; this.second = 0; this.belief.p.fill(0); for (const u of this.units) Object.assign(u, { x: u.beat[0][0], z: u.beat[0][1], yaw: 1.57, speed: 0, i: 0, wait: 1, state: 'patrol', aware: 0, look: 0, down: 0, missed: 0, found: false, pause: 0, hunt: null, lookTo: 0, sees: false, lost: 0, hasCard: !!u.card, cardAt: 0, meals: 0, eaten: false, way: null, talk: 0, t: 0, gone: !!u.late, rally: 0, called: false, held: 0, gesture: null, gt: 0, shout: 0, freeze: 0, post: null, panic: false, aim: 0, reload: 1, torch: false, jit: 4, run: 0, winded: 0 }); }
+  say(u, k, g) { if (u.talk > 0) return false; u.talk = 2.6; g.bark(u, k); return true; }
+  act(u, kind, s) { u.gesture = kind; u.gt = s; }
+  hear(n, g) { for (const u of this.units) { if (u.down || u.gone || u.state === 'flee' || n.by === u || n.kind === 'pad') continue; const d = dist(u, n); let r = n.r * .8; if (d > 2 && !sight(u, 1.5, n, 1)) r *= .58; if (d > r) continue; const sure = 1 - d / r; if (['alert', 'stun', 'hold', 'held'].includes(u.state)) continue; this.belief.heard(n, .35 + sure * .4); u.aware = Math.max(u.aware, .25 + sure * .3); if (u.state !== 'search' || sure > .5) this.look(u, n, g, 'noise', n.kind === 'can' ? 5 : 3); } }
+  look(u, at, g, why, stay = 3) { if (['alert', 'stun', 'hold', 'held'].includes(u.state)) return; if (u.state !== 'check') { this.say(u, why, g); if (why === 'noise' && u.state === 'patrol') this.act(u, 'startle', .45); } u.state = 'check'; u.spot = nearestFree(at, 'guard') || u; u.t = .55; u.stay = stay; u.way = null; }
+  rouse(u, g) { if (u.state !== 'alert') { u.talk = 0; this.say(u, 'alert', g); const cold = u.state === 'patrol' || u.state === 'check'; this.act(u, cold ? 'startle' : 'point', cold ? .5 : .95); u.freeze = u.state === 'search' ? .25 : cold ? .85 : .6; u.jolt = cold; u.shout = 4; g.spotted?.(u); g.sting('seen'); g.noise(u, 13, 'shout', u); g.stats.seen++; g.why = `guard${u.id} d${dist(u, g.ray).toFixed(1)} exp${g.seen.toFixed(2)}`; } u.state = 'alert'; u.lost = 0; this.alarm = 18; this.belief.seen(g.ray); this.mark = { x: g.ray.x, z: g.ray.z, yaw: g.ray.yaw, crouch: g.ray.crouch }; const o = this.units.filter(o => o !== u && !o.down && !o.gone && ['patrol', 'check'].includes(o.state) && inside(o) === inside(u) && dist(o, u) < 18).sort((a, b) => dist(a, u) - dist(b, u))[0]; if (o && !this.units.some(q => q !== u && (q.state === 'search' || q.state === 'alert'))) this.seek(o, g.level.hunt); }
+  // Give up the sprint and look around. Certainty drops, so one glimpse is no longer enough to restart the chase.
+  // A man down: he radios it in, the whole shift searches, and he and the nearest mate then stand guard over the spot, eyes sharper for a while.
+  raise(u, o, g) { const post = { x: o.x, z: o.z, until: Infinity }; this.wary = Infinity; u.post = post; u.panic = true; this.seek(u, g.level.hunt + 3); u.pause = 2.4; this.act(u, 'radio', 2.4); g.radioed?.(u);
+    const mate = this.units.filter(q => q !== u && !q.down && !q.gone && !['alert', 'hold', 'held', 'stun', 'flee', 'script'].includes(q.state)).sort((a, b) => dist(a, o) - dist(b, o));
+    mate.forEach((q, i) => { this.seek(q, g.level.hunt + 3 + i); q.pause = .6 + i * .3; if (i < 2) q.post = post; }); /* backup: the two nearest men come and stay with him for good */ }
+  calm(u, g) { if (u.post && u.post.until > g.time) { const k = this.units.filter(q => q.post === u.post).indexOf(u) * 2.1, P = u.post; u.state = 'watch'; u.hunt = null; u.pause = 0; u.spot = nearestFree({ x: P.x + Math.sin(k + u.id) * 2.2, z: P.z + Math.cos(k + u.id) * 2.2 }, 'guard') || u; u.way = null; this.act(u, 'radio', 1.2); return; } u.post = null; u.state = 'patrol'; u.aware = Math.min(u.aware, .2); this.say(u, 'calm', g); this.act(u, 'radio', 1.8); }
+  seek(u, t) { u.state = 'search'; u.t = t; u.way = null; u.hunt = null; u.pause = 0; u.aware = Math.min(u.aware, .3); }
+  stun(u, s) { u.state = 'stun'; u.t = s; u.speed = 0; u.way = null; u.aware = 0; u.held = 0; u.sees = false; }
+  takeDown(u) { u.state = 'down'; u.down = 1; u.speed = 0; u.aware = 0; }
+  update(dt, g) {
+    this.alarm = Math.max(0, this.alarm - dt); this.wary = Math.max(0, (this.wary || 0) - dt); const hunting = this.units.some(u => u.state === 'search' || u.state === 'alert'); if (hunting) this.belief.spread(dt, .55);
+    if (g.quiet && (this.check -= dt) < 0) { this.check = 34; const bad = this.units.find(u => u.down && u.missed < 1), near = bad && this.units.filter(u => !u.down && inside(u) === inside(bad)).sort((a, b) => dist(a, bad) - dist(b, bad))[0]; if (bad) { bad.missed = 1; if (near) { near.talk = 0; this.say(near, 'mute', g); this.act(near, 'radio', 2); near.state = 'check'; near.spot = nearestFree(bad, 'guard') || bad; near.t = 1.4; near.stay = 5; near.way = null; } } else g.sfx('radio', this.units.find(u => !u.down) || g.ray, .4); }
+    if ((this.chat -= dt) < 0) { this.chat = 20 + Math.random() * 16; const o = this.units.filter(u => !u.down && !u.gone && u.state === 'patrol' && u.speed < 1.5).sort((a, b) => dist(a, g.ray) - dist(b, g.ray))[0]; if (o && g.quiet && dist(o, g.ray) < 22) { this.say(o, 'idle', g); this.act(o, 'radio', 2.2); } }
+    if (this.second > 0 && (this.second -= dt) <= 0) { const o = this.units.filter(u => u.state === 'search' && u.talk <= 0).sort((a, b) => dist(a, g.ray) - dist(b, g.ray))[0]; if (o) { this.say(o, 'search', g); this.act(o, 'point', .9); } }
+    let top = 0; const taken = [];
+    for (const u of this.units) {
+      u.talk -= dt; if (u.winded > 0 && (u.winded -= dt) <= 0) u.run = 0; if (u.gt > 0 && (u.gt -= dt) <= 0) u.gesture = null; if (u.down) u.gesture = null; u.look = damp(u.look, u.lookTo || 0, 4, dt); if (u.gone || u.down || u.state === 'script') continue; 
+      if (u.state !== 'flee') {
+        const far = (sky.day > .3 ? 21 : 16.5) * (this.wary > 0 ? 1.2 : 1), busy = ['stun', 'hold', 'held'].includes(u.state), v = busy ? 0 : eye(u, g, .92, far), see = .05, lamp = u.lamp = v > see && !g.ray.ghost && beam(u, g); if (lamp) g.lamped?.(u); if (g.ray.ghost) u.aware = 0; else if (v > see) u.aware = Math.min(1, u.aware + v * dt * (u.state === 'patrol' ? 1.2 : 1.7) * (lamp ? TORCH : 1)); else u.aware = Math.max(0, u.aware - dt * (u.state === 'patrol' ? .22 : .12)); u.sees = v > see; top = Math.max(top, u.aware);
+        if (u.aware >= 1 && u.state !== 'alert' && v > .05) this.rouse(u, g); else if (u.aware > .42 && u.state === 'patrol' && v > .05) { this.belief.heard(g.ray, .6); this.look(u, g.ray, g, 'curious', 2.5); }
+        // An open lamp at night carries much further than a face does: the first man to catch it walks over to see who is holding it.
+        if (p2(g) && u.state === 'patrol' && !(this.lure > g.time) && dist(u, g.ray) < 30 && Math.abs(wrap(bearing(u, g.ray) - u.yaw - u.look)) < 1.4 && sight(u, 1.6, g.ray, g.ray.crouch ? .7 : 1.1)) { if ((u.glint = (u.glint || 0) + dt) > .8) { u.glint = 0; this.lure = g.time + 9; this.belief.heard(g.ray, .5); this.look(u, g.ray, g, 'curious', 4); g.lampSeen?.(u); } } else u.glint = 0;
+        for (const o of this.units) if (o.down && !o.found && dist(u, o) < 7 && Math.abs(wrap(bearing(u, o) - u.yaw)) < .9 && sight(u, 1.6, o, .4)) { o.found = true; u.talk = 0; this.say(u, 'body', g); this.act(u, 'startle', .7); g.sting('seen'); this.belief.heard(o, .8); g.stats.bodies++; this.raise(u, o, g); }
+      }
+      if (u.state === 'patrol') { const b = u.beat[u.i]; if (walk(u, { x: b[0], z: b[1] }, 1.28, dt, 'guard', g)) { if (u.speed < .2 && !u.gesture && u.wait > 1.4 && Math.random() < dt * u.fid) { const k = u.habit[Math.random() * 3 | 0]; this.act(u, k, k === 'smoke' || k === 'phone' ? Math.min(u.wait - .3, 4.5) : 1.7); } u.wait -= dt; u.lookTo = Math.sin(g.time * .9 + u.id * 2) * .85; if (u.wait <= 0) { u.i = (u.i + 1) % u.beat.length; u.wait = u.beat[u.i][2]; } } else u.lookTo = Math.sin(g.time * .55 + u.id) * .35; }
+      else if (u.state === 'check') { if (u.t > 0) { u.t -= dt; face(u, bearing(u, u.spot), dt, 3.4); } else if (walk(u, u.spot, 1.85, dt, 'guard', g)) { u.stay -= dt; u.lookTo = Math.sin(g.time * 1.5) * 1.1; u.yaw += Math.sin(g.time * .7 + u.id) * dt * .9; this.belief.clear(u, u.yaw, 9, 1); if (u.stay <= 0) this.calm(u, g); } }
+      else if (u.state === 'alert') {
+        const p = g.ray; if (u.sees) { u.lost = 0; this.alarm = 18; this.belief.seen(p); this.mark = { x: p.x, z: p.z, yaw: p.yaw, crouch: p.crouch }; if ((u.shout -= dt) < 0) { u.shout = 5; this.say(u, 'chase', g); } } else u.lost += dt;
+        const d = dist(u, p); u.lookTo = 0; if (p.locker && p.known && Math.hypot(u.x - p.locker.fx, u.z - p.locker.fz) < 1.2) { g.caught(u, true); continue; }
+        if (u.freeze > 0) { u.freeze -= dt; face(u, bearing(u, this.belief.last), dt, u.jolt && u.freeze > .4 ? 3 : 8); if (u.jolt && u.freeze <= .4) { u.jolt = false; this.act(u, 'point', .5); } } else if (u.winded > 0) { /* out of breath: bent over, hands on knees. He cannot grab anyone like this */ u.speed = damp(u.speed, 0, 6, dt); this.act(u, 'winded', .2); } else if (u.sees && d < 1.05 && !(p.safe > 0) && sight(u, 1.4, p, 1.2)) { u.held += dt; this.act(u, 'grab', .3); face(u, bearing(u, p), dt, 8); if (u.held > .32) { g.caught(u); continue; } } else if (u.sees && d > 2.6 && d < 24 && !(p.safe > 0) && (u.reload = (u.reload || 0) - dt) < 0 && inside(u) === inside(p)) { u.speed = damp(u.speed, 0, 12, dt); face(u, bearing(u, p), dt, 9); this.act(u, 'aim', .3); u.aim = (u.aim || 0) + dt; if (u.aim > 1.15) { u.aim = 0; u.reload = 1.9 + Math.random() * 1.2; g.fire(u, d); } } else { u.aim = 0; if (u.sees && d < 1.9) this.act(u, 'grab', .2); u.held = Math.max(0, u.held - dt); const to = p.locker && p.known ? { x: p.locker.fx, z: p.locker.fz } : this.belief.last, there = walk(u, to, g.level.chase * (u.run > u.stam * .7 ? .8 : 1), dt, 'guard', g); /* a sprint wears him out: 3 to 10 s depending on the man */ if (u.speed > 3) u.run += dt; else u.run = Math.max(0, u.run - dt * .5); if (u.run > u.stam) { u.winded = 2 + Math.random() * 1.5; g.puff?.(u); } if (there && !u.sees) u.lookTo = Math.sin(g.time * 3) * 1.2; }
+        if (u.lost > g.level.lose && !(p.locker && p.known)) { this.seek(u, g.level.hunt); this.say(u, 'lost', g); this.act(u, 'neck', 1.2); this.second = 2.9; } }
+      else if (u.state === 'search') {
+        const p = g.ray; u.t -= dt; if (p.locker && p.known && Math.hypot(u.x - p.locker.fx, u.z - p.locker.fz) < 1.2) { g.caught(u, true); continue; }
+        if (u.winded > 0) { u.speed = damp(u.speed, 0, 6, dt); this.act(u, 'winded', .2); } else if (u.pause > 0) { u.pause -= dt; u.speed = damp(u.speed, 0, 10, dt); u.lookTo = Math.sin(g.time * 2.6 + u.id) * 1.15; } else if (!u.hunt || u.hunt.until < g.time || walk(u, u.hunt, 2.6, dt, 'guard', g)) { if (u.hunt && u.hunt.until >= g.time) u.pause = 1.1; const b = this.belief.best(u, taken); u.hunt = b && { ...(nearestFree(b, 'guard') || u), until: g.time + 6 }; if (!b) u.t = 0; } else u.lookTo = Math.sin(g.time * 2.1 + u.id) * .8; if (u.hunt) taken.push(u.hunt); if ((u.scan = (u.scan || 0) - dt) < 0) { u.scan = .25; this.belief.clear(u, u.yaw + u.look, 8, .8); }
+        if (u.t <= 0) { u.hunt = null; u.pause = 0; this.calm(u, g); if (u.state === 'patrol') u.aware = .1; } }
+      else if (u.state === 'watch') { const P = u.post; if (!P || P.until < g.time) { u.post = null; this.calm(u, g); } else if (walk(u, u.spot, u.panic ? 2.2 : 1.6, dt, 'guard', g)) { const f = u.panic ? 2.2 : 1; u.lookTo = Math.sin(g.time * .8 * f + u.id) * 1.2; u.yaw += Math.sin(g.time * .35 * f + u.id * 2) * dt * .8 * f; this.belief.clear(u, u.yaw, 10, 1); u.aware = Math.max(u.aware, u.panic ? .3 : .15);
+        /* the one who found him never settles: he jumps at nothing and keeps calling for more men */ if (u.panic && (u.jit = (u.jit ?? 4) - dt) < 0) { u.jit = 5 + Math.random() * 5; if (Math.random() < .5) this.act(u, 'startle', .5); else { this.act(u, 'radio', 1.6); g.radioed?.(u, true); } } } }
+      else if (u.state === 'stun') { this.act(u, 'stagger', .2); if ((u.t -= dt) <= 0) { this.belief.seen(g.ray); this.seek(u, g.level.hunt); u.aware = .3; u.gesture = null; this.say(u, 'chase', g); } }
+      else if (u.state === 'flee') { u.lookTo = 0; if (u.t > 0) { u.t -= dt; u.speed = damp(u.speed, 0, 10, dt); } else { this.act(u, 'panic', .3); if (walk(u, u.spot, 4.7, dt, 'guard', g)) { u.state = 'check'; u.spot = { x: u.x, z: u.z }; u.t = 0; u.stay = 6; u.gesture = null; } } }
+    }
+    // Bodies take up room: nobody stands inside anybody else.
+    const up = this.units.filter(u => !u.down && !u.gone && !['held', 'hold', 'script'].includes(u.state)); for (let i = 0; i < up.length; i++) for (let j = i + 1; j < up.length; j++) { const a = up[i], b = up[j], d = dist(a, b); if (d < .7 && d > .001 && !(a.slip > 0) && !(b.slip > 0)) { const k = (.7 - d) * .5 / d, x = (a.x - b.x) * k, z = (a.z - b.z) * k; const side = a.speed > .5 && b.speed > .5 ? .6 : 0; /* both walking: step round each other */ a.crowd = b.crowd = .4; move(a, x - z * side, z + x * side, a.r, 'guard'); move(b, -x + z * side, -z - x * side, b.r, 'guard'); } }
+    // One plain word for the player: seen, hunted or searched for, and how long that will last.
+    const on = this.units.filter(u => !u.down && !u.gone), al = on.filter(u => u.state === 'alert'), se = on.filter(u => ['search', 'stun', 'hold'].includes(u.state)), was = this.status?.k; this.status = al.some(u => u.sees) ? { k: 'seen', v: 1 } : al.length ? { k: 'hunt', v: clamp(1 - Math.min(...al.map(u => u.lost)) / g.level.lose) } : se.length ? { k: 'search', v: clamp(Math.max(...se.map(u => u.state === 'search' ? u.t : 99)) / g.level.hunt) } : null;
+    if (!this.status) { if (was && this.mark) g.escaped?.(); this.mark = null; g.ray.known = false; }
+    return top;
+  }
+}

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Denah Diskotik Ozon</title>
+<meta name="claude:search" content="Denah interaktif gedung bekas Diskotik Ozon Batam untuk game horor. Berisi peta kawasan bukit dan denah empat lantai, dengan tombol pilih lantai, ruangan bernomor yang bisa diklik, dan tautan ke detik video sebagai bukti. Tampilan gelap dengan warna plester dan bata, seperti level map atau blueprint game.">
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700&family=Special+Elite&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#1b1512;--deep:#110d0b;--wall:#ead9bb;--ink:#f3e9d8;--dim:#c2b29b;--brick:#c65a35;--blue:#6db6c4;--moss:#33422a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Public Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Special Elite",Courier,monospace;font-weight:400;line-height:1.1;margin:0}
+h1{font-size:clamp(32px,5vw,48px)}h2{font-size:30px}h3{font-size:18px}
+p{margin:0;max-width:68ch}a{color:var(--blue)}
+.in{max-width:1240px;margin:auto;padding:0 20px}
+header{padding:30px 0 20px}header p{margin-top:10px;color:var(--dim)}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+button{font:600 16px "Public Sans",sans-serif;min-height:44px;padding:8px 16px;border:0;border-radius:4px;background:#3a2c24;color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{background:var(--brick);color:#fff}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.map{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:28px;padding-bottom:44px;align-items:start}
+.map>div:first-child{position:sticky;top:12px}
+svg{display:block;width:100%;height:auto;max-height:78vh;background:var(--deep);border-radius:6px}
+.key{font-size:14px;color:var(--dim);margin-top:10px}
+#say{margin-bottom:12px;color:var(--dim)}
+ol{list-style:none;margin:0;padding:0}
+li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;padding:12px 8px;border-top:1px solid #46372d;cursor:pointer}
+li.on{background:#3a2419}
+li b.n{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--wall);color:#1b1512;font-size:15px}
+li.g b.n{background:none;color:var(--wall);border:2px dashed var(--wall)}
+li p{font-size:15px;color:var(--dim)}li small{font-size:13px}
+.r{cursor:pointer}.r rect,.r circle.s{stroke:var(--wall);stroke-width:.32;fill:#4a372b}
+.r.g rect,.r.g circle.s{stroke-dasharray:.9 .6;fill:#2a211b}
+.r.on rect,.r.on circle.s{fill:var(--brick)}
+.r text{font-family:"Public Sans",sans-serif;font-weight:700;fill:#fff;text-anchor:middle;font-size:1.9px}
+.r .nm{font-size:1.15px;font-weight:600}
+.band{background:var(--brick);color:#fff;padding:40px 0}.band .g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 32px;margin-top:22px}
+.band a{color:#fff}.band p{font-size:15.5px}
+.end{padding:40px 0 60px}.end ul{padding-left:20px;margin:14px 0 0;max-width:75ch}.end li{display:list-item;border:0;padding:4px 0;cursor:auto}
+@media(max-width:820px){.map{grid-template-columns:minmax(0,1fr)}.map>div:first-child{position:static}.band .g3{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.r .nm{display:none}.r text{font-size:2.6px}}
+</style></head><body>
+<div class="in"><header><h1>Denah Diskotik Ozon</h1>
+<p>Gedung empat lantai yang menempel di lereng bukit. Kamu masuk dari depan di lantai 1, naik lewat aula yang gelap, dan di lantai 3 belakang gedung ternyata sudah sejajar dengan hutan.</p></header>
+<nav id="tabs" aria-label="Pilih lantai"></nav>
+<div class="map"><div><div id="plan"></div><p class="key">Garis penuh: terlihat di video atau dari keteranganmu. Garis putus-putus: tebakan atau tambahan desain. Potongan oranye: pintu. Potongan biru: jendela. Posisi dan ukuran semua ruangan adalah perkiraan, bukan hasil ukur.</p></div>
+<div><p id="say"></p><ol id="list"></ol></div></div></div>
+<section class="band"><div class="in"><h2>Bahan cerita dari malam aslinya</h2><div class="g3" id="ev"></div></div></section>
+<section class="end"><div class="in"><h2>Yang perlu kamu koreksi</h2><ul>
+<li>Bukaan antara lobi dan aula. Dua garis yang kamu buat saya baca sebagai bukaan lebar, sekitar 8 meter.</li>
+<li>Pintu gelap di samping tangga. Di denah ini ia tembus ke ruang samping kiri, karena ada di sebelah kiri tangga saat dilihat dari aula.</li>
+<li>Tangga dari lantai 2 ke lantai 3. Di video "Penelusuran DISKOTIK OZON" sekitar 9:40, dua tangga terlihat mengapit sisi aula yang sama dengan meja oranye di tengahnya. Di denah ini tangga ke lantai 3 masih di pojok kiri belakang.</li>
+<li>Room di tengah lantai 3 sekarang hanya berpintu ke lorong karaoke, supaya jalannya tidak membingungkan. Pintu aslinya belum pasti.</li>
+<li>Toilet lantai 2 saya taruh tepat di atas toilet lantai 1.</li>
+<li>Urutan ruang karaoke di sepanjang lorong lantai 3.</li>
+<li>Villa di atas bukit. Balkon berpilar, kolam, toilet, dan pintu yang disemen diambil dari video Explore Mistery #3. Susunan ruang dan ukurannya karangan, dibuat lebih luas untuk game.</li>
+</ul></div></section>
+<script src="ruang.js"></script><script>{
+const yt=(t,v='cdCrmb4jKLo')=>{const [m,s]=t.split(':');return `<a href="https://www.youtube.com/watch?v=${v}&t=${m*60+ +s}s">${t}</a>`};
+// [x,y,w,h, nama pendek, nama, uraian, menit video, tebakan?]
+const F=[
+{t:'Kawasan',say:'Utara di atas. Jalan masuk bercabang dari Jl. Gn. Bromo, lalu berakhir di pelataran depan gedung.',site:1,r:[
+[-1,0,0,0,'','Jl. Gn. Bromo','Jalan aspal di kaki bukit, sisi barat gedung. Titik mulai yang wajar: motor diparkir di sini.',''],
+[0,0,0,0,'','Jalan masuk dan pelataran','Jalan kecil menembus semak, lalu pelataran terbuka di depan kanopi.','0:32'],
+[0,0,0,0,'','Gedung Ozon','Muka gedung menghadap barat laut, ke pelataran. Punggungnya menempel ke bukit.','0:40'],
+[0,0,0,0,'','Tembok penahan dan bekas jembatan','Tembok batu di belakang gedung. Menurut teks di video, dulu ada jembatan dari sini ke villa.','13:34'],
+[0,0,0,0,'','Villa di atas bukit','Villa terbengkalai dengan kolam renang. Jalannya mulai dari sisi kiri Ozon dan menanjak sekitar 100 meter. Titik di gambar ini hanya perkiraan.','',1],
+[0,0,0,0,'','Menara pemancar','Terlihat di puncak bukit dari drone. Bisa jadi penunjuk arah pemain di luar gedung.','']]},
+...LANTAI.map(f=>({...f,r:f.ruang})),...VILLA.map(f=>({...f,r:f.ruang,yt:'0D1wtXupC2A'}))];
+const E=[['Suara wanita','16:40','Di aula terdengar suara seperti wanita, sangat pelan, tertutup bunyi tetesan air. Di game: suara itu baru jelas kalau pemain berhenti bergerak.'],
+['Tapak kaki','17:28','Ada langkah kaki agak jauh dari kalian. Di game: hitung langkahnya, selalu satu orang lebih banyak.'],
+['Cermin di pintu depan','2:10','Mitos di video: cermin di pintu masuk menghalangi hantu. Di game: cerminnya sudah pecah, atau justru mengurungnya di dalam.'],
+['Jangan bawa pulang barang','3:42','Kalian mengingatkan penonton soal ini. Di game: satu teman diam-diam mengantongi sesuatu dari bar.'],
+['Luar berisik, dalam hening','5:55','Kontras suara yang kalian rasakan sendiri. Di game: jangkrik berhenti berarti ada yang mendekat.'],
+['Batal uji nyali sendirian','23:00','Teman-teman menolak demi keselamatan. Di game: kali ini tantangannya diterima.']];
+const $=i=>document.getElementById(i);let cur=1;
+const site=()=>{const P=[[384,470],[522,285],[615,405],[668,470],[835,645],[1105,745]],g=[0,0,0,0,1,0];
+return `<svg viewBox="290 190 880 640" role="img" aria-label="Peta kawasan"><rect x="290" y="190" width="880" height="640" fill="#26321f"/>
+<g fill="none" stroke="#3d4e31" stroke-width="3"><ellipse cx="1090" cy="740" rx="90" ry="70"/><ellipse cx="1060" cy="720" rx="210" ry="160"/><ellipse cx="1010" cy="690" rx="340" ry="260"/></g>
+<path d="M385 190Q365 300 368 400T445 640L530 830" fill="none" stroke="#8b8177" stroke-width="22"/><path d="M380 225Q470 205 515 280" fill="none" stroke="#a89a88" stroke-width="10"/>
+<ellipse cx="528" cy="298" rx="30" ry="22" fill="#a89a88"/><g transform="rotate(-40 615 400)"><rect x="545" y="345" width="140" height="112" fill="#ead9bb" stroke="#c65a35" stroke-width="6"/><rect x="600" y="318" width="30" height="27" fill="#c65a35"/></g>
+<path d="M668 470L820 630" stroke="#ead9bb" stroke-width="5" stroke-dasharray="12 10"/><path d="M690 330Q770 350 790 430T850 560T835 612" fill="none" stroke="#a89a88" stroke-width="7"/><rect x="812" y="622" width="46" height="46" fill="#2a211b" stroke="#ead9bb" stroke-width="4" stroke-dasharray="9 6"/>
+<g font-family="Public Sans,Arial,sans-serif" font-size="19" font-weight="600" fill="#f3e9d8"><text x="345" y="780">Jl. Gn. Bromo</text><text x="560" y="262">Pelataran</text><text x="715" y="385">Gedung Ozon</text><text x="700" y="478">Bekas jembatan</text><text x="775" y="700">Villa</text><text x="985" y="800">Menara pemancar</text><path d="M1090 225v60M1080 242l10-17 10 17" stroke="#f3e9d8" stroke-width="4" fill="none"/><text x="1082" y="312">U</text><path d="M960 285h82" stroke="#f3e9d8" stroke-width="4"/><text x="965" y="274">±20 m</text></g>
+${P.map((p,i)=>`<g class="q" data-i="${i}" style="cursor:pointer"><circle cx="${p[0]}" cy="${p[1]}" r="19" fill="#1b1512" stroke="#ead9bb" stroke-width="3" ${g[i]?'stroke-dasharray="6 4"':''}/><text x="${p[0]}" y="${p[1]+7}" text-anchor="middle" font-family="Public Sans,Arial,sans-serif" font-weight="700" font-size="20" fill="#fff">${i+1}</text></g>`).join('')}</svg>`};
+const door=([a,p,s,e,,sill])=>{const c=sill?'#6db6c4':'#c65a35';return a==='z'?`<path d="M${s} ${p}H${e}" stroke="${c}"/>`:`<path d="M${p} ${s}V${e}" stroke="${c}"/>`};
+const lab={'Aula utama':[31,24.6],'Ruang terbuka':[38,12],'Lubang aula':[34,16]};
+const plan=f=>{const V=f.t.startsWith('Villa'),W=V?48:68,H=V?44:55,T=f.t==='Villa bawah'?-23:-7;return `<svg viewBox="0 ${T} ${W} ${H-T}" role="img" aria-label="Denah ${f.t}"><rect x="0" y="${T}" width="${W}" height="4" fill="var(--moss)"/><text x="1" y="${T+2.6}" font-size="1.5" fill="#f3e9d8" font-family="Public Sans,Arial,sans-serif">Sisi bukit dan hutan</text><text x="${W-1}" y="${H-1}" text-anchor="end" font-size="1.5" fill="#c2b29b" font-family="Public Sans,Arial,sans-serif">Sisi depan</text>
+${f.r.map((r,i)=>{const [x,y,w,h,nm]=r,[cx,cy]=lab[nm]||[x+w/2,y+h/2],lo=h<4;return `<g class="r ${r[8]?'g':''}" data-i="${i}"><rect x="${x}" y="${y}" width="${w}" height="${h}"/>${lo&&nm?`<text x="${cx}" y="${cy+.6}">${i+1} <tspan class="nm">${nm}</tspan></text>`:`<text x="${cx}" y="${cy+(nm?.1:.7)}">${i+1}</text><text class="nm" style="font-size:${Math.min(1.15,w*.84/(nm.length*.58||1))}px" x="${cx}" y="${cy+1.6}">${nm}</text>`}</g>`}).join('')}<g stroke-width=".55" pointer-events="none">${f.pintu.map(door).join('')}</g></svg>`};
+const pick=i=>{document.querySelectorAll('.r,#list li').forEach(e=>e.classList.toggle('on',+e.dataset.i===i));document.querySelectorAll('.q circle').forEach((c,j)=>c.setAttribute('fill',j===i?'#c65a35':'#1b1512'))};
+const show=n=>{cur=n;const f=F[n];$('tabs').innerHTML=F.map((x,i)=>`<button id="t${i}" data-t="${i}" aria-pressed="${i===n}">${x.t}</button>`).join('');
+$('plan').innerHTML=f.site?site():plan(f);$('say').textContent=f.say;
+$('list').innerHTML=f.r.map((r,i)=>`<li data-i="${i}" class="${r[8]?'g':''}"><b class="n">${i+1}</b><div><h3>${r[5]}</h3><p>${r[6]} ${r[7]?`<small>Lihat ${yt(r[7],f.yt)}</small>`:''}</p></div></li>`).join('')};
+$('tabs').onclick=e=>{const b=e.target.closest('button');if(b){show(+b.dataset.t);$('t'+cur).focus()}};
+$('plan').onclick=e=>{const g=e.target.closest('[data-i]');if(g)pick(+g.dataset.i)};
+$('list').onclick=e=>{const g=e.target.closest('li');if(g)pick(+g.dataset.i)};
+$('ev').innerHTML=E.map(e=>`<div><h3>${e[0]}</h3><p>${e[2]} ${yt(e[1])}</p></div>`).join('');
+show(1);
+}</script></body></html>

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Lantai 27</title>
+<meta name="claude:search" content="Lantai 27 adalah game 3D first-person survival di browser bergaya found footage, dalam bahasa Indonesia. Pemain menjadi warga sipil yang terbangun tengah malam di apartemen tinggi saat dinosaurus raksasa menyerang kota, lalu kabur lewat empat bab. Mirip film monster kaiju Godzilla dan Cloverfield.">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@400;600;800&display=swap">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:#070607;color:#f3ece3;font:17px/1.45 "Saira Condensed","Arial Narrow",Arial,sans-serif;user-select:none;-webkit-user-select:none;touch-action:none}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
+[hidden]{display:none!important}
+#hud{position:fixed;inset:0;pointer-events:none;text-shadow:0 1px 4px #000,0 0 2px #000}
+.frame i{position:absolute;width:34px;height:34px;border:2px solid #fffc}
+.frame i:nth-child(1){left:18px;top:18px;border-right:0;border-bottom:0}.frame i:nth-child(2){right:18px;top:18px;border-left:0;border-bottom:0}
+.frame i:nth-child(3){left:18px;bottom:18px;border-right:0;border-top:0}.frame i:nth-child(4){right:18px;bottom:18px;border-left:0;border-top:0}
+#tl{position:absolute;left:34px;top:30px;font-size:20px;font-weight:600;font-variant-numeric:tabular-nums}
+#tl b{display:inline-block;width:13px;height:13px;border-radius:50%;background:#ff2d1e;margin-right:7px;animation:bl 1.1s steps(2) infinite}
+@keyframes bl{50%{opacity:0}}
+#obj{margin-top:8px;max-width:min(400px,58vw);font-size:19px;font-weight:600;line-height:1.25}
+#obj small{display:block;font-weight:400;font-size:15px;opacity:.8}
+#tr{position:absolute;right:34px;top:30px;text-align:right;font-size:16px;width:200px}
+.bar{height:7px;background:#0009;margin:3px 0 9px;border:1px solid #fff5}.bar u{display:block;height:100%;background:#fff;margin-left:auto}
+#integ u{background:#ff5a2a}
+#cross{position:absolute;left:50%;top:50%;width:5px;height:5px;margin:-2.5px;border-radius:50%;background:#fff9}
+#act{position:absolute;left:50%;top:57%;transform:translateX(-50%);font-size:20px;font-weight:600;text-align:center;white-space:nowrap}
+#act kbd{background:#fff;color:#111;padding:1px 9px;border-radius:3px;font:inherit;text-shadow:none;margin-right:6px}
+#act .bar{width:150px;margin:7px auto}#act .bar u{margin-left:0}
+#sub{position:absolute;left:50%;bottom:9%;transform:translateX(-50%);width:min(760px,86vw);text-align:center;font-size:clamp(18px,2.3vw,25px);line-height:1.3}
+#sub span{background:#000a;padding:3px 11px;box-decoration-break:clone;-webkit-box-decoration-break:clone}#sub b{color:#ffb27d;font-weight:600}
+#eye{position:absolute;left:50%;top:14%;transform:translateX(-50%);text-align:center;font-size:25px;font-weight:800;color:#ffd9b8}
+#eye .bar{width:min(300px,60vw);height:11px;margin:6px auto}#eye u{background:#ff3b1c;margin-left:0}
+#warn{position:absolute;left:50%;top:27%;transform:translateX(-50%);font-size:clamp(24px,4vw,42px);font-weight:800;text-align:center;width:90vw;color:#ff6b3d;line-height:1.05}
+#way{position:absolute;left:0;top:0;font-size:15px;font-weight:600;text-align:center;white-space:nowrap}
+#way::before{content:"";display:block;width:11px;height:11px;margin:0 auto 3px;border:2px solid #fff;transform:rotate(45deg)}
+#card{position:absolute;inset:0;display:grid;place-content:center;text-align:center;font-size:clamp(34px,6vw,68px);font-weight:800;line-height:1;opacity:0;transition:opacity .7s}
+#card small{display:block;font-size:20px;font-weight:400;margin-top:12px}
+.scr{position:fixed;inset:0;display:flex;overflow:auto;touch-action:pan-y}
+#menu{align-items:flex-end;background:linear-gradient(90deg,#070607e8,#07060770 46%,#0000 75%),linear-gradient(0deg,#070607cc,#0000 45%)}
+.in{padding:clamp(20px,5vw,64px);max-width:640px;width:100%}
+h1{font-size:clamp(62px,12vw,132px);line-height:.82;margin:0 0 14px;font-weight:800;letter-spacing:-.02em;color:#fff1e2}
+.in p{margin:0 0 18px;font-size:20px;max-width:30em}
+button{font:600 20px/1 "Saira Condensed","Arial Narrow",Arial,sans-serif;min-height:48px;padding:0 22px;border:1px solid #fff6;background:#0008;color:#fff;cursor:pointer;border-radius:2px}
+button:hover{background:#fff;color:#111}button:focus-visible{outline:3px solid #ffb27d;outline-offset:2px}
+button.go{background:#ff4b1f;border-color:#ff4b1f;color:#160400;font-weight:800;font-size:25px;min-height:58px;padding:0 34px}button.go:hover{background:#ff7a50}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 20px}
+.chap button{font-size:17px;min-height:44px;padding:0 14px}.chap button:disabled{opacity:.35;cursor:default;background:#0008;color:#fff}
+.keys{font-size:17px;opacity:.88;columns:2;column-gap:28px;padding:0;margin:0;list-style:none;max-width:460px}.keys b{color:#ffb27d}
+.mid{align-items:center;justify-content:center;background:#050404d9;text-align:center}.mid .in{margin:auto}.mid .row{justify-content:center}.mid h2{font-size:clamp(40px,7vw,78px);line-height:.95;margin:0 0 14px;font-weight:800}
+.mid p{margin-left:auto;margin-right:auto}
+#story .in{max-width:760px;text-align:left}#story h3{font-size:25px;margin:20px 0 4px;color:#ffb27d}#story p{font-size:18px;max-width:none;margin:0 0 8px}
+#load{position:fixed;inset:0;display:grid;place-content:center;background:#070607;font-size:24px;text-align:center}
+#touch{position:fixed;inset:0;pointer-events:none}#touch button{position:absolute;pointer-events:auto;width:66px;height:66px;min-height:0;padding:0;border-radius:50%;font-size:15px;background:#0006;touch-action:none}
+#stick{position:absolute;left:34px;bottom:44px;width:128px;height:128px;border-radius:50%;border:2px solid #fff5;background:#0003}#stick i{position:absolute;left:39px;top:39px;width:50px;height:50px;border-radius:50%;background:#fff6}
+@media(max-width:700px){#tr{width:120px;font-size:14px;right:26px}#tl{left:26px;font-size:17px}#obj{font-size:16px}.keys{columns:1}#sub{bottom:210px}}
+body.touch #card{padding-bottom:26vh}body.touch .keys{display:none}.tk{display:none}body.touch .tk{display:block}
+body.touch #sub{bottom:16%;width:min(760px,50vw);font-size:18px}
+@media(max-width:700px){body.touch #sub{bottom:352px;width:90vw}}
+@media(prefers-reduced-motion:reduce){#tl b{animation:none}}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="hud" hidden>
+  <div id="camui"><div class="frame"><i></i><i></i><i></i><i></i></div>
+    <div id="tl"><b></b>REC <span id="time">02:47:00</span><div id="obj"></div></div>
+    <div id="tr">Baterai<div class="bar" id="bat"><u></u></div>Kota bertahan <span id="cd"></span><div class="bar" id="integ"><u></u></div><span id="hpt">Kondisi</span><div class="bar" id="hp"><u></u></div><div id="stm" class="bar" style="height:4px;border:0"><u></u></div></div></div>
+  <div id="cross"></div><div id="way" hidden></div><div id="act" hidden></div>
+  <div id="eye" hidden><span id="eyet"></span><div class="bar"><u></u></div></div><div id="warn"></div><div id="sub"></div><div id="card"></div>
+</div>
+<div id="touch" hidden><div id="stick"><i></i></div>
+  <button data-k="e" style="right:112px;bottom:128px;background:#ff4b1fbb">Aksi</button><button data-k="run" style="right:28px;bottom:108px">Lari</button><button data-k="space" style="right:112px;bottom:44px">Lompat</button><button data-k="f" style="right:28px;bottom:190px">Senter</button><button data-k="n" style="right:112px;bottom:212px">Malam</button><button data-k="esc" style="right:28px;bottom:272px;width:52px;height:52px">II</button></div>
+<div id="menu" class="scr" hidden><div class="in">
+  <h1>Lantai 27</h1>
+  <p>Pukul 02.47. Kamu terbangun karena gempa. Di luar jendela, salah satu gedung bergerak. Itu bukan gedung.</p>
+  <div class="row"><button class="go" id="play">Mulai rekaman</button><button id="bstory">Baca storyline</button></div>
+  <div class="row chap" id="chap"></div>
+  <p class="tk">Tongkat kiri untuk bergerak, geser sisi kanan untuk melihat. Paling nyaman dengan layar mendatar.</p>
+  <ul class="keys"><li><b>WASD</b> bergerak</li><li><b>Mouse</b> melihat</li><li><b>Shift</b> lari</li><li><b>Spasi</b> lompat</li><li><b>E</b> aksi, tahan bila perlu</li><li><b>F</b> senter</li><li><b>N</b> mode malam</li><li><b>M</b> suara, <b>Esc</b> jeda</li></ul>
+</div></div>
+<div id="story" class="scr mid" hidden><div class="in">
+  <h2>Storyline</h2>
+  <p>Semua yang kamu lihat adalah rekaman HP seorang warga sipil di Kota Baruna. Tidak ada senjata. Yang kamu punya hanya senter, kaki, dan suara adikmu Nadia di telepon.</p>
+  <h3>Sangkala</h3><p>Dinosaurus purba setinggi 90 meter yang naik dari palung laut. Ia memburu cahaya dan gerakan. Bila ia menatapmu: diam, matikan senter.</p>
+  <h3>Bab 1: Lantai 27</h3><p>Listrik padam dan sebuah mata berhenti di depan jendelamu. Lorong terbakar, tangga runtuh, dan jalan keluar tinggal jembatan penghubung yang sedang ambruk. Tetanggamu Pak Harun terjepit. Menolongnya memakan waktu, dan mengubah akhir cerita.</p>
+  <h3>Bab 2: Jalan Merdeka Lama</h3><p>Warga berlarian, tank gagal menahan, dan Sangkala berjalan searah denganmu. Satu-satunya tujuan adalah stasiun metro.</p>
+  <h3>Bab 3: Di bawah tanah</h3><p>Anakan Sangkala bersarang di terowongan. Berbeda dari induknya, mereka takut cahaya. Mode malam untuk melihat, senter untuk mengusir.</p>
+  <h3>Bab 4: Protokol Abu</h3><p>Pukul 03.30 pusat kota akan dibom. Helikopter terakhir menunggu di dermaga, dan Sangkala datang dari belakang dengan punggung menyala.</p>
+  <div class="row" style="margin-top:24px"><button id="bback" class="go">Kembali</button></div>
+</div></div>
+<div id="pause" class="scr mid" hidden><div class="in"><h2>Rekaman dijeda</h2><div class="row"><button class="go" id="resume">Lanjutkan</button><button id="retry2">Ulangi checkpoint</button><button id="tomenu">Menu</button></div>
+  <p>Sensitivitas <button id="s-" aria-label="Kurangi sensitivitas">−</button> <span id="sv"></span> <button id="s+" aria-label="Tambah sensitivitas">+</button></p></div></div>
+<div id="dead" class="scr mid" hidden><div class="in"><h2 id="dt">Sinyal hilang</h2><p id="dd"></p><div class="row"><button class="go" id="retry">Ulangi dari checkpoint</button><button id="tomenu2">Menu</button></div></div></div>
+<div id="end" class="scr mid" hidden><div class="in"><h2 id="et"></h2><p id="ed"></p><p id="es"></p><div class="row"><button class="go" id="again">Main lagi</button><button id="tomenu3">Menu</button></div></div></div>
+<div id="load">Memutar rekaman…</div>
+<script src="js/three.min.js"></script><script src="js/creature.js"></script><script src="js/audio.js"></script><script src="js/core.js"></script><script src="js/game.js"></script><script src="js/levels.js"></script><script src="js/main.js"></script>
+</body></html>
